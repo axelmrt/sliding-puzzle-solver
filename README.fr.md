@@ -2,143 +2,139 @@
 
 # Sliding Puzzle Solver 🧩
 
-Projet pédagogique en C++ consacré au développement d'un jeu de taquin et à la recherche d'une solution optimale à l'aide de l'algorithme A*.
+Jeu de taquin en C++/Qt avec un solveur optimal basé sur l'**algorithme de recherche A\***.
+
+Jouez sur une grille 3 × 3 ou 4 × 4, laissez le solveur jouer les coups optimaux à votre place si vous êtes bloqué, et comparez votre nombre de coups avec le minimum nécessaire.
 
 ## 📌 Présentation
 
-Le taquin est un jeu de réflexion composé d'une grille contenant des tuiles numérotées et une case vide. Le but est de déplacer les tuiles une par une afin de retrouver leur ordre croissant, en laissant la case vide en bas à droite.
+Le taquin est une grille carrée composée de tuiles numérotées et d'une case vide. Le but est de faire glisser les tuiles une à une pour les remettre dans l'ordre croissant, de gauche à droite et de haut en bas, avec la case vide en bas à droite.
 
-Ce projet a pour objectif de développer une application permettant de jouer au taquin, de calculer une solution optimale et de comparer le nombre de coups effectués par le joueur avec le minimum théorique.
+Deux tailles de grille sont disponibles. On les choisit dans l'interface graphique au début d'une partie :
 
-Le développement est réalisé en C++, avec Qt pour l'interface graphique et la STL pour les structures de données.
+- **3 × 3** : 8 tuiles et une case vide.
+- **4 × 4** : 15 tuiles et une case vide.
 
-## 🎯 Fonctionnalités prévues
+## ✨ Fonctionnalités
 
-### Jeu de taquin
-- [x] Représentation de la grille en C++.
-- [x] Déplacements légaux des tuiles.
-- [x] Mélange de la grille par déplacements successifs.
-- [x] Vérification de la résolubilité.
-- [x] Calcul de l'heuristique de Manhattan.
-- [ ] Prise en charge complète des grilles 3×3 et 4×4.
-- [ ] Interface graphique interactive avec Qt.
-- [ ] Compteur de coups et détection de la victoire.
+### 🎮 Jeu
+- Choix de la taille de la grille (3 × 3 ou 4 × 4) au début de la partie.
+- Mélange par déplacements légaux successifs : la grille générée est toujours soluble.
+- Déplacement d'une tuile par un clic, si elle est voisine de la case vide.
+- Compteur de coups.
+- Détection de la victoire.
+- En fin de partie, affichage du nombre de coups du joueur et du **nombre minimal de coups**.
 
-### Résolution automatique
-- [ ] Implémentation complète de l'algorithme A*.
-- [ ] Calcul du nombre minimal de déplacements.
-- [ ] Affichage d'une solution optimale.
-- [ ] Mode d'aide avec exécution de la solution coup par coup.
-- [ ] Recalcul de la solution à partir de la configuration courante.
+### 🧠 Solveur optimal
+- Algorithme A\* basé sur `std::priority_queue`.
+- Heuristique de la distance de Manhattan.
+- Vérification de la résolubilité avant la recherche.
+- Calcul du nombre minimal de coups.
+- **Mode aide** : à chaque appui sur le bouton Aide, la solution est recalculée à partir de la grille actuelle et les coups optimaux sont joués automatiquement.
 
-### Chargement de fichiers et performances
-- [ ] Chargement d'une grille depuis un fichier texte.
-- [ ] Vérification du format et de la validité de la grille.
-- [ ] Détection des configurations insolubles.
-- [ ] Mesure du temps nécessaire au calcul d'une solution.
+### 📂 Chargement de fichiers
+- Chargement d'une grille depuis un fichier texte.
+- Exemples de grilles dans le dossier `grille/`.
 
-*Les cases cochées correspondent aux éléments déjà présents dans le code à ce stade du développement. Elles ne garantissent pas encore que tous les cas limites sont traités.*
+### 🖥️ Interface graphique (Qt)
+- Menu principal : nouvelle partie, chargement d'une grille, quitter.
+- Écran de choix de la taille de la grille.
+- Plateau de jeu avec tuiles cliquables.
+- Bouton d'aide et navigation entre les écrans.
 
-## 🧠 Algorithme A*
+## 🔍 L'algorithme A\*
 
-La résolution automatique reposera sur l'algorithme de recherche A*, qui explore les configurations possibles afin de trouver une solution optimale.
-
-La fonction d'évaluation utilisée est :
+A\* explore les configurations possibles en développant toujours en priorité celle dont le coût total estimé est le plus faible :
 
 **f(n) = g(n) + h(n)**
 
-- `g(n)` : nombre de déplacements effectués depuis la configuration initiale.
-- `h(n)` : estimation du nombre de déplacements restants, calculée à l'aide de la distance de Manhattan.
+- `g(n)` : nombre de déplacements effectués depuis la grille de départ.
+- `h(n)` : estimation du nombre de déplacements restants, calculée avec la distance de Manhattan.
 
-La distance de Manhattan correspond à la somme des distances horizontales et verticales entre chaque tuile et sa position finale. La case vide n'est pas prise en compte.
+La distance de Manhattan est la somme des distances horizontales et verticales entre chaque tuile et sa position finale. La case vide n'est pas comptée. Cette heuristique ne surestime jamais le nombre réel de coups : A\* trouve donc toujours une solution **optimale**.
 
-Cette heuristique permet de guider la recherche vers la solution tout en conservant l'optimalité de A* dans les conditions prévues par l'algorithme.
+## 🛠️ Technologies
 
-## 🛠️ Technologies utilisées
+- **C++17** : logique du jeu et solveur.
+- **Qt Widgets** : interface graphique (Qt 5 ou Qt 6).
+- **STL** : `std::vector`, `std::priority_queue`.
+- **qmake** : système de compilation.
+- **Git et GitHub** : gestion de versions.
 
-- **C++** — logique du jeu et algorithme de résolution.
-- **Qt** — interface graphique prévue.
-- **STL** — structures de données et conteneurs, notamment `std::vector` et `std::priority_queue`.
-- **Git / GitHub** — gestion des versions et du développement.
-
-## 📂 Organisation du projet
-
-L'organisation actuelle comprend notamment les fichiers suivants :
+## 📁 Organisation du projet
 
 ```text
 sliding-puzzle-solver/
-├── jeu.cpp
-├── jeu.h
-├── main.cpp
-├── grille/
-└── exe/
+├── JeuTaquin.pro        # fichier de projet qmake
+├── mainwindow.ui        # interface Qt Designer
+├── include/
+│   ├── taquin.h         # modèle de la grille
+│   ├── solver.h         # solveur A*
+│   ├── fileload.h       # chargement de fichiers
+│   └── mainwindow.h     # fenêtre principale
+├── src/
+│   ├── main.cpp         # point d'entrée
+│   ├── taquin.cpp
+│   ├── solver.cpp
+│   ├── fileload.cpp
+│   └── mainwindow.cpp
+└── grille/              # exemples de grilles
 ```
 
-- `jeu.h` : déclaration de la classe `Jeu`.
-- `jeu.cpp` : implémentation de la logique du jeu, des déplacements, du mélange, de la vérification de résolubilité et de l'heuristique.
-- `main.cpp` : point d'entrée du programme et premiers essais.
-- `grille/` : fichiers de grilles utilisés pour les tests.
-- `exe/` : dossier présent dans le dépôt, destiné aux éléments liés à l'exécution.
+| Composant | Rôle |
+|---|---|
+| `taquin` | Grille, déplacements légaux, mélange, détection de la victoire |
+| `SolveurAStar` | Vérification de la résolubilité, recherche A\*, coup optimal suivant |
+| `chargerFichier` | Lecture d'une grille depuis un fichier texte |
+| `MainWindow` | Interface Qt, compteur de coups, mode aide, bilan de fin de partie |
 
-L'architecture pourra évoluer afin de séparer clairement la logique du jeu, l'algorithme de résolution, la gestion des fichiers et l'interface graphique.
+Les dossiers `build/` et `bin/` sont créés à la compilation et ne sont pas suivis par Git.
 
 ## 🚀 Compilation et exécution
 
 ### Prérequis
-
-- Un compilateur compatible C++.
+- Un compilateur compatible C++17.
+- Qt 5 ou Qt 6 avec le module Widgets.
 - Git.
-- Qt sera nécessaire pour la future version graphique.
 
 ### Récupérer le projet
-
 ```bash
 git clone https://github.com/axelmrt/sliding-puzzle-solver.git
 cd sliding-puzzle-solver
 ```
 
-### Compilation du prototype en console
-
-Si un compilateur `g++` est disponible, la compilation des sources actuelles peut être tentée avec :
-
+### Compiler et lancer (Linux / macOS)
 ```bash
-g++ -std=c++17 main.cpp jeu.cpp -o sliding-puzzle-solver
+qmake JeuTaquin.pro
+make
+./bin/JeuTaquin
 ```
 
-Puis, sous Linux ou macOS :
-
+### Windows
+Ouvrir `JeuTaquin.pro` dans **Qt Creator**, puis cliquer sur **Compiler** et **Exécuter**.
+Depuis un terminal Qt MinGW, on peut aussi lancer :
 ```bash
-./sliding-puzzle-solver
+qmake JeuTaquin.pro
+mingw32-make
+bin\JeuTaquin.exe
 ```
 
-Sous Windows, exécuter `sliding-puzzle-solver.exe`.
+## 🔭 Pistes d'amélioration
+- Mesurer et afficher le temps de calcul du solveur.
+- Utiliser une heuristique plus efficace (conflits linéaires, bases de motifs) pour accélérer les grilles 4 × 4 difficiles.
+- Vérifier plus en détail le format des fichiers chargés.
+- Ajouter des tests unitaires pour la grille et le solveur.
 
-Cette commande correspond au prototype console actuel. Elle devra être adaptée si d'autres fichiers sources ou des dépendances Qt sont ajoutés. La compilation et l'exécution devront être vérifiées dans l'environnement utilisé pour le projet.
+## 🎓 Objectifs pédagogiques
+- Programmation orientée objet en C++.
+- Conteneurs de la STL.
+- Recherche dans un espace d'états et heuristiques.
+- Développement d'une application graphique avec Qt.
+- Conception modulaire et gestion de versions avec Git.
 
-## 🌿 Organisation du développement
-
-Le développement peut être organisé autour de plusieurs branches Git :
-
-- `main` : version stable du projet.
-- `feature/qt-interface` : développement de l'interface graphique.
-- `feature/astar-solver` : développement et tests de l'algorithme A*.
-- `integration` : intégration et validation des différentes fonctionnalités avant leur fusion dans `main`.
-
-L'objectif est de permettre le développement indépendant des différentes parties tout en conservant une interface commune entre le plateau de jeu et le solveur.
-
-## 📚 Objectifs pédagogiques
-
-Ce projet permet de mettre en pratique :
-
-- La programmation orientée objet en C++.
-- L'utilisation des conteneurs de la STL.
-- Les algorithmes de recherche dans un espace d'états.
-- Les heuristiques et la recherche de solutions optimales.
-- La conception d'une interface graphique avec Qt.
-- La modularité du code, les tests et la gestion de versions avec Git.
+## 📚 Références
+- [A\* Search : Pieter Abbeel](https://www.youtube.com/watch?v=DhtSZhakyOo)
 
 ## 📄 Contexte
+Projet pédagogique réalisé dans le cadre d'un cours de développement logiciel en C++.
 
-Projet pédagogique réalisé dans le cadre d'un travail de développement logiciel en C++.
-
-Le projet est en cours de développement. Les fonctionnalités annoncées comme prévues seront intégrées progressivement.

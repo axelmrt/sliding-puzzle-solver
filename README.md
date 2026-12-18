@@ -2,164 +2,139 @@
 
 # Sliding Puzzle Solver 🧩
 
-A C++ sliding puzzle (Taquin) game featuring an optimal solver based on the **A\* search algorithm**.
+A C++/Qt sliding puzzle (Taquin) game with an optimal solver based on the **A\* search algorithm**.
 
-This educational project aims to develop an application that allows users to play the sliding puzzle, calculate an optimal solution, and compare their moves with the minimum number of moves required to solve the puzzle.
+Play on a 3 × 3 or 4 × 4 board, let the solver play the optimal moves for you when you are stuck, and compare your number of moves with the minimum required.
 
-The project is developed in C++, with **Qt** planned for the graphical user interface and the **C++ Standard Template Library (STL)** for data structures.
+## 📌 Overview
 
-## 📌 Project Overview
+The sliding puzzle is made of a square grid with numbered tiles and one empty space. The goal is to slide the tiles one at a time until they are in ascending order, from left to right and top to bottom, with the empty space in the bottom-right corner.
 
-The sliding puzzle consists of a square grid containing numbered tiles and one empty space. The objective is to arrange the tiles in ascending order, from left to right and top to bottom, leaving the empty space in the bottom-right corner.
+Two board sizes are available, chosen from the graphical interface when starting a game:
 
-The application is designed to support two board sizes:
-
-- **3 × 3** — 8 numbered tiles and one empty space.
-- **4 × 4** — 15 numbered tiles and one empty space.
+- **3 × 3**: 8 tiles and one empty space.
+- **4 × 4**: 15 tiles and one empty space.
 
 ## ✨ Features
 
 ### 🎮 Game
+- Board size selection (3 × 3 or 4 × 4) at the start of a game.
+- Shuffling through successive legal moves, so the generated puzzle is always solvable.
+- Move a tile by clicking it, if it is next to the empty space.
+- Move counter.
+- Victory detection.
+- At the end of the game, the player's number of moves is displayed alongside the **minimum number of moves**.
 
-- [x] Board representation in C++.
-- [x] Legal tile movements.
-- [x] Board shuffling through successive legal moves.
-- [x] Solvability checking.
-- [x] Manhattan distance heuristic.
-- [ ] Full support for both 3 × 3 and 4 × 4 boards.
-- [ ] Interactive graphical interface using Qt.
-- [ ] Move counter and victory detection.
-- [ ] Comparison between the player's moves and the optimal solution.
+### 🧠 Optimal solver
+- A\* search algorithm using `std::priority_queue`.
+- Manhattan distance heuristic.
+- Solvability check before the search starts.
+- Calculation of the minimum number of moves.
+- **Help mode**: each time the Help button is pressed, the solution is recalculated from the current board and the optimal moves are played automatically.
 
-### 🧠 Optimal Solver
+### 📂 Loading files
+- Load a board from a text file.
+- Example boards in the `grille/` folder.
 
-- [ ] Complete implementation of the A\* search algorithm.
-- [ ] Calculation of the minimum number of moves required.
-- [ ] Retrieval of an optimal solution.
-- [ ] Step-by-step assistance mode.
-- [ ] Recalculation of the solution from the current board state.
+### 🖥️ Graphical interface (Qt)
+- Main menu: new game, load a board, quit.
+- Board size selection screen.
+- Game board with clickable tiles.
+- Help button and navigation between screens.
 
-### 📂 File Handling and Performance
+## 🔍 The A\* algorithm
 
-- [ ] Load a puzzle configuration from a text file.
-- [ ] Validate board dimensions and tile values.
-- [ ] Detect invalid or unsolvable configurations.
-- [ ] Measure the time required to calculate a solution.
+A\* explores the possible board states and always expands the state with the lowest estimated total cost first:
 
-*The checked items represent functionality already present in the codebase at this stage. They do not necessarily indicate that every edge case has been tested.*
+**f(n) = g(n) + h(n)**
 
-## 🔍 The A\* Algorithm
+- `g(n)`: number of moves made since the starting board.
+- `h(n)`: estimated number of remaining moves, using the Manhattan distance.
 
-The solver will use the A\* search algorithm to explore possible board configurations and find an optimal solution.
-
-A\* evaluates each state using the following function:
-
-\[
-f(n) = g(n) + h(n)
-\]
-
-Where:
-
-- `g(n)` is the cost of the path from the initial state to the current state.
-- `h(n)` is the estimated cost from the current state to the goal state.
-
-The heuristic is based on the **Manhattan distance**, calculated as the sum of the horizontal and vertical distances between each numbered tile and its target position. The empty space is excluded from this calculation.
-
-This heuristic guides the search toward the goal while preserving optimality under the algorithm's assumptions.
+The Manhattan distance is the sum of the horizontal and vertical distances between each tile and its target position. The empty space is not counted. This heuristic never overestimates the real number of moves, so A\* is guaranteed to find an **optimal** solution.
 
 ## 🛠️ Technologies
 
-- **C++** — game logic and search algorithm.
-- **Qt** — planned graphical user interface.
-- **STL** — data structures and containers, such as `std::vector` and `std::priority_queue`.
-- **Git and GitHub** — version control and project collaboration.
+- **C++17**: game logic and solver.
+- **Qt Widgets**: graphical interface (Qt 5 or Qt 6).
+- **STL**: `std::vector`, `std::priority_queue`.
+- **qmake**: build system.
+- **Git and GitHub**: version control.
 
-## 📁 Project Structure
-
-The repository currently includes the following files and directories:
+## 📁 Project structure
 
 ```text
 sliding-puzzle-solver/
-├── jeu.cpp
-├── jeu.h
-├── main.cpp
-├── grille/
-└── exe/
+├── JeuTaquin.pro        # qmake project file
+├── mainwindow.ui        # Qt Designer interface
+├── include/
+│   ├── taquin.h         # board model
+│   ├── solver.h         # A* solver
+│   ├── fileload.h       # file loading
+│   └── mainwindow.h     # main window
+├── src/
+│   ├── main.cpp         # entry point
+│   ├── taquin.cpp
+│   ├── solver.cpp
+│   ├── fileload.cpp
+│   └── mainwindow.cpp
+└── grille/              # example boards
 ```
 
-- `jeu.h` — declaration of the `Jeu` class.
-- `jeu.cpp` — implementation of the game logic, tile movements, board shuffling, solvability checking, and Manhattan distance heuristic.
-- `main.cpp` — program entry point and initial tests.
-- `grille/` — directory for puzzle configurations used during testing.
-- `exe/` — directory currently present in the repository for execution-related files.
+| Component | Role |
+|---|---|
+| `taquin` | Board, legal moves, shuffling, victory check |
+| `SolveurAStar` | Solvability check, A\* search, next optimal move |
+| `chargerFichier` | Reads a board from a text file |
+| `MainWindow` | Qt interface, move counter, help mode, end-of-game summary |
 
-The project structure may evolve as the game logic, solver, file handling, and graphical interface are separated into dedicated modules.
+The `build/` and `bin/` folders are created during compilation and are not tracked by Git.
 
-## 🚀 Getting Started
+## 🚀 Getting started
 
 ### Prerequisites
-
-- A C++ compiler supporting C++17.
+- A C++17 compiler.
+- Qt 5 or Qt 6 with the Widgets module.
 - Git.
-- Qt will be required for the graphical version.
 
 ### Clone the repository
-
 ```bash
 git clone https://github.com/axelmrt/sliding-puzzle-solver.git
 cd sliding-puzzle-solver
 ```
 
-### Compile the current console prototype
-
-If `g++` is installed, you can try compiling the current source files with:
-
+### Build and run (Linux / macOS)
 ```bash
-g++ -std=c++17 main.cpp jeu.cpp -o sliding-puzzle-solver
+qmake JeuTaquin.pro
+make
+./bin/JeuTaquin
 ```
 
-Run the executable on Linux or macOS:
-
+### Windows
+Open `JeuTaquin.pro` in **Qt Creator**, then click **Build** and **Run**.
+From a Qt MinGW terminal, you can also run:
 ```bash
-./sliding-puzzle-solver
+qmake JeuTaquin.pro
+mingw32-make
+bin\JeuTaquin.exe
 ```
 
-On Windows, run:
+## 🔭 Possible improvements
+- Measure and display the time taken by the solver.
+- Use a stronger heuristic (linear conflict, pattern databases) to speed up hard 4 × 4 boards.
+- Check the format of loaded files more thoroughly.
+- Add unit tests for the board model and the solver.
 
-```bash
-sliding-puzzle-solver.exe
-```
-
-These commands are intended for the current console prototype. They may need to be updated as the project evolves, especially when Qt and additional source files are introduced.
-
-## 🌿 Development Workflow
-
-Development can be organized using separate Git branches:
-
-- `main` — stable version of the project.
-- `feature/qt-interface` — graphical interface development.
-- `feature/astar-solver` — A\* implementation and solver tests.
-- `integration` — integration and validation before merging into `main`.
-
-The goal is to develop the graphical interface and the solving algorithm independently while maintaining a shared interface between the board model and the solver.
-
-## 🎓 Educational Objectives
-
-This project provides practical experience with:
-
+## 🎓 Educational objectives
 - Object-oriented programming in C++.
-- Standard library containers and data structures.
-- Graph search algorithms and state-space exploration.
-- Heuristics and optimal pathfinding.
+- STL containers.
+- State-space search and heuristics.
 - Graphical application development with Qt.
-- Modular software design, testing, and version control.
+- Modular design and version control with Git.
 
 ## 📚 References
+- [A\* Search: Pieter Abbeel](https://www.youtube.com/watch?v=DhtSZhakyOo)
 
-- [A\* Search — Pieter Abbeel](https://www.youtube.com/watch?v=DhtSZhakyOo)
+## 📄 Context
+Educational project developed as part of a C++ software development course.
 
-## 📄 Project Status
-
-This project is being developed as part of an educational assignment in C++.
-
-The implementation is ongoing, and the features listed as planned will be added progressively.
