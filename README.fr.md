@@ -119,12 +119,6 @@ mingw32-make
 bin\JeuTaquin.exe
 ```
 
-## 🔭 Pistes d'amélioration
-- Mesurer et afficher le temps de calcul du solveur.
-- Utiliser une heuristique plus efficace (conflits linéaires, bases de motifs) pour accélérer les grilles 4 × 4 difficiles.
-- Vérifier plus en détail le format des fichiers chargés.
-- Ajouter des tests unitaires pour la grille et le solveur.
-
 ## 🎓 Objectifs pédagogiques
 - Programmation orientée objet en C++.
 - Conteneurs de la STL.
