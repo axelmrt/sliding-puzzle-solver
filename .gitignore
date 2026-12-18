@@ -1,0 +1,5 @@
+build/
+bin/
+*.o
+Makefile
+.qmake.stash
