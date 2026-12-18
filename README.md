@@ -119,12 +119,6 @@ mingw32-make
 bin\JeuTaquin.exe
 ```
 
-## 🔭 Possible improvements
-- Measure and display the time taken by the solver.
-- Use a stronger heuristic (linear conflict, pattern databases) to speed up hard 4 × 4 boards.
-- Check the format of loaded files more thoroughly.
-- Add unit tests for the board model and the solver.
-
 ## 🎓 Educational objectives
 - Object-oriented programming in C++.
 - STL containers.
