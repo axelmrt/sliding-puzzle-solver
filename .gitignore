@@ -3,3 +3,9 @@ bin/
 *.o
 Makefile
 .qmake.stash
+build/
+bin/
+include/ui_mainwindow.h
+Makefile*
+.qmake.stash
+*.pro.user
